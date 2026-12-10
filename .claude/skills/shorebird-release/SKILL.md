@@ -59,6 +59,8 @@ Rules:
 - Tester APK (not patchable): `flutter build apk --flavor <f> -t lib/main_<f>.dart --release`
   → `build/app/outputs/flutter-apk/app-<f>-release.apk`.
 - Android signing from a git-ignored `key.properties`; iOS from Xcode profiles.
+- iOS: after every release build, upload **all** dSYMs from the archive to the flavor's
+  Crashlytics app (see `ios-native`), or crash reports show "Missing dSYM".
 - Checklist: analyze + tests + static checks clean → version bumped → dart-defines correct →
   `shorebird release` per platform → upload → tag `release/<flavor>/<version>` → check on a real
   phone (both themes, all languages, cold start, notification tap).

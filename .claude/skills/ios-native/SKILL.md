@@ -41,6 +41,20 @@ Push Notifications capability (`aps-environment` in entitlements), `remote-notif
 `LaunchScreen.storyboard` with a colour set (light/dark), no logo. It follows the **system**
 appearance; the Flutter splash then applies the in-app theme.
 
+## Crash symbols (dSYMs)
+
+- Crashlytics needs the dSYM of **every** binary — the app, `App.framework` (Dart code),
+  `Flutter.framework` (engine) and each plugin framework — uploaded to **that flavor's** Firebase
+  app. Uploading only the main app's dSYM, or using one hard-coded Firebase app for every flavor,
+  is what causes "Missing dSYM" warnings.
+- After each archive, upload the whole `<archive>.xcarchive/dSYMs` folder with Firebase's
+  `upload-symbols -gsp <flavor>/GoogleService-Info.plist -p ios <dSYMs folder>` (the tool ships in
+  the `FirebaseCrashlytics` pod or the `firebase-ios-sdk` Swift package under `Crashlytics/`).
+  Keep this in a script and also call it from a Release-only Run Script build phase.
+- Use `xcrun dwarfdump --uuid <file.dSYM>` to match a "missing" UUID to an archive.
+- Keep archives (Xcode Organizer) until their dSYMs are confirmed uploaded; App Store Connect
+  doesn't provide dSYMs for modern builds.
+
 ## Builds
 
 - After plugin changes: `cd ios && pod install`; respect the Podfile's minimum iOS version.
