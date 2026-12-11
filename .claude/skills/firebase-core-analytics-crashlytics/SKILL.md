@@ -40,7 +40,8 @@ reporting wrapper service.
   → `recordError(fatal: true)`; also wrap the zone if the app uses one.
 - Use a small wrapper service (`log`, `recordError`, `setCustomKey`) instead of calling the SDK
   everywhere; never `print`.
-- Useful custom keys: flavor, app version, memory use on low-memory warnings.
+- Useful custom keys: flavor, app version, Shorebird patch number (see `shorebird-release`),
+  memory use on low-memory warnings.
 - If release builds are obfuscated, upload the symbol files for every release.
 
 ---

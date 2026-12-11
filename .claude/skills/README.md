@@ -62,7 +62,7 @@ pre-release audit.
 | `flavors-environments` | development / staging / production, entry points, dart-defines |
 | `android-native` | MainActivity, splash theme, platform channels, Gradle, signing |
 | `ios-native` | AppDelegate, alternate icons, quick actions, schemes, Firebase per flavor, push |
-| `shorebird-release` | Patchable changes, Shorebird releases and patches, release builds |
+| `shorebird-release` | Patchable changes, Shorebird releases and patches, percentage rollouts, release builds |
 
 ## 6. Process and quality
 

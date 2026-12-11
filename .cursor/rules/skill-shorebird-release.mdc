@@ -1,5 +1,5 @@
 ---
-description: "Shipping the app — keeping every change Shorebird-patchable (reuse icons, assets and fonts; avoid native, asset and plugin changes), Shorebird store releases and over-the-air Dart patches (staging track → preview → promote, rollback), release APK/AAB/IPA builds, versioning, signing, tagging and the release checklist. Use for any release or patch, before adding an asset/font/icon/native file/plugin, or to decide whether a change needs a store release."
+description: "Shipping the app — keeping every change Shorebird-patchable (reuse icons, assets and fonts; avoid native, asset and plugin changes), Shorebird store releases and over-the-air Dart patches (staging track → preview → promote to a percentage of users → raise to 100%, or roll back), release APK/AAB/IPA builds, versioning, signing, tagging and the release checklist. Use for any release or patch, before adding an asset/font/icon/native file/plugin, or to decide whether a change needs a store release."
 globs:
 alwaysApply: false
 ---
