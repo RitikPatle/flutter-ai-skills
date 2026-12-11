@@ -34,7 +34,10 @@ to onboarding; start-up screens are replaced, never reachable with Back. Details
 If the app has accounts: OAuth 2 (PKCE for browser-based sign-in), access and refresh tokens only
 in secure storage, a rotated refresh token saved together with the new access token, refresh
 shortly before expiry, one refresh at a time from a separate HTTP client, and requests paused,
-queued and replayed around a refresh. In-app account deletion if users can sign up. Details:
+queued and replayed around a refresh. When the refresh token has expired or is revoked (and on
+logout), one sign-out path clears every user-specific cache and stored data, keeps device settings
+(theme, language), and replaces the navigation stack with the login screen. In-app account deletion
+if users can sign up. Details:
 `.claude/skills/auth-login/`.
 
 ### 4. Lenient data and API contracts

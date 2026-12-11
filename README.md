@@ -30,7 +30,10 @@ before it changes anything.
 - Proactive refresh just before expiry; on an expired token, in-flight requests are cancelled,
   queued and replayed after **one** refresh from a separate HTTP client — no logout loops, no
   refresh storms.
-- In-app account deletion and a clean logout.
+- When the refresh token itself has expired: one sign-out path clears every user-specific cache and
+  stored data, keeps device settings like theme and language, and lands the user on the login
+  screen with a short explanation — no stale data, no half-signed-in screens.
+- In-app account deletion and a clean logout through the same path.
 
 **Screens that don't crash**
 - Every section of a page loads and fails on its own: a fallback, an inline retry, or hidden. No

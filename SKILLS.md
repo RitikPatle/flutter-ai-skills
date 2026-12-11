@@ -13,7 +13,8 @@ Quick-reference version of [CLAUDE.md](CLAUDE.md), [GEMINI.md](GEMINI.md) and th
 - [ ] **2. Start-up**: one launch screen, short splash, launch gate (maintenance / forced / optional
       update) before the app opens; onboarding on first launch; Back never returns to start-up.
 - [ ] **3. Secure sign-in**: OAuth 2, tokens in secure storage, rotated refresh token saved with the
-      access token, refresh before expiry, single refresh via a separate client, requests queued.
+      access token, refresh before expiry, single refresh via a separate client, requests queued;
+      expired refresh token → clear all user data and caches, keep device settings, back to login.
 - [ ] **4. Lenient data**: nullable DTOs, defaults in `toEntity()`, unknown counts hidden (not 0),
       existing backend data wins; extend an existing endpoint with query params before adding one.
 - [ ] **5. Resilient screens**: each section loads and fails on its own; no whole-page error, red

@@ -46,8 +46,8 @@ needs a new package or a native change (it also needs a store release).
 | Essential | Needed when | What it does | Details |
 |---|---|---|---|
 | Secure login | The app has accounts | OAuth 2 / PKCE, tokens in secure storage, refresh handling | `auth-login` |
-| Session expiry | Tokens can expire or be revoked | Refresh silently; on failure sign out once and return to login | `auth-login` |
-| Logout | The app has accounts | Clears tokens and user caches; Back can't return | `auth-login` |
+| Session expiry | Tokens can expire or be revoked | Refresh silently; when the refresh token has expired, clear all user data and caches, keep device settings, and return to login once with a short message | `auth-login` |
+| Logout | The app has accounts | Same sign-out path: clears tokens and every user-specific cache; Back can't return | `auth-login` |
 | In-app account deletion | Users can create an account (an App Store and Google Play requirement) | A reachable "Delete account" flow that deletes server-side data | `auth-login` |
 
 ## Platform, store and trust

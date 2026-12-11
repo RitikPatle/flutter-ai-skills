@@ -61,10 +61,10 @@ one exists, the auth endpoints in the API doc, and how the app decides it is sig
    above).
 4. **Replay:** send the buffered requests again with the new access token, in order, and complete
    each caller's original future with its result.
-5. **Refresh failed** (refresh token expired or revoked, or 400/401 from the token endpoint): clear
-   the token store, fail every buffered request with one "signed out" failure, and send the user to
-   login **once** (not once per request). A network error during refresh is not a sign-out: fail
-   the buffered requests as offline and keep the tokens.
+5. **Refresh failed** (refresh token expired or revoked, or 400/401 from the token endpoint): fail
+   every buffered request with one "signed out" failure and **end the session** (below), once — not
+   once per request. A network error during refresh is not a sign-out: fail the buffered requests
+   as offline and keep the tokens.
 
 Guards against loops:
 
@@ -72,6 +72,33 @@ Guards against loops:
 - Never treat a 401 from the token endpoint as "refresh needed".
 - A request that comes back 401 but was sent with an **older** token than the current one is
   simply replayed with the current token, without a new refresh.
+
+## Ending the session
+
+One `signOut(reason)` path, used for **every** way a session ends: refresh token expired or
+revoked, the user logging out, account deletion, or the server rejecting the session. It is
+idempotent — several triggers at once end the session once.
+
+1. **Stop traffic:** cancel in-flight requests and drop the buffer; nothing more is sent with the
+   old tokens.
+2. **Clear the tokens** from secure storage and memory.
+3. **Clear everything that belongs to the user** (all clearable local data):
+   - app-wide state reset (profile, cart, counters, selections); screen ViewModels are closed with
+     their routes;
+   - user-scoped database tables, response caches and offline queues;
+   - user-specific preferences (last-viewed items, drafts, per-user flags);
+   - cached files and images of private content;
+   - analytics user id and user properties reset; push token unregistered or user topics
+     unsubscribed; scheduled local notifications for that user cancelled.
+4. **Keep device-level settings** that don't belong to a user: theme, language, onboarding seen,
+   the device id, update and maintenance flags.
+5. **Go to login once:** replace the whole navigation stack with the login route
+   (`pushNamedAndRemoveUntil(login, (_) => false)`), so Back can't return to signed-in screens.
+6. **Tell the user why** when they didn't choose it: a short, localized "Your session has ended,
+   please sign in again" on the login screen. No message for a normal logout.
+
+If the app keeps unsent user work (drafts, queued uploads), decide up front whether it is kept for
+the same user's next sign-in or discarded, and never show it to a different account.
 
 ## Shape in the code
 
@@ -84,11 +111,11 @@ Guards against loops:
   saving tokens.
 - An app-wide `AuthCubit` exposes signed-in / signed-out for routing; the splash decides from the
   stored tokens, without a network call.
-- Logout: call the revoke endpoint if there is one (ignore its failure), then `TokenStore.clear()`,
-  clear user-specific caches, and reset to the login route so Back can't return.
+- Logout: call the revoke endpoint if there is one (ignore its failure), then the same
+  `signOut` path as an expired session ("Ending the session" above).
 - **Account deletion:** if users can create an account, the app must let them delete it from
   inside the app (App Store and Google Play rule): a reachable "Delete account" flow with a
-  confirmation, a server call that deletes or anonymizes their data, then the logout steps.
+  confirmation, a server call that deletes or anonymizes their data, then `signOut`.
 
 ## Tests
 
@@ -99,6 +126,9 @@ Guards against loops:
   refresh wait and then go with the new token; the refresh call never carries the old access
   token; a failed refresh signs out once and fails every queued request; a second 401 after replay
   does not refresh again.
+- `signOut`: after a failed refresh, user data is cleared (database tables, caches, preferences,
+  analytics user id), device settings stay, the stack holds only the login route, and two
+  simultaneous triggers sign out once.
 
 ---
 
