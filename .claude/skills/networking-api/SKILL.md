@@ -47,7 +47,8 @@ non-Latin scripts. Parse dates leniently (feeds use several formats).
 
 Create it and attach its Dio adapter only from the **development/staging entry points**, with
 sensitive headers (`authorization`, `cookie`, API keys) and body keys (`password`, `token`)
-redacted. Never import it from code production reaches, so release builds don't contain it.
+redacted. Never import it from code production reaches, so release builds don't contain it. Full
+rules, other inspectors and how to verify the production build: `http-inspector`.
 
 ## Tests (http_mock_adapter)
 

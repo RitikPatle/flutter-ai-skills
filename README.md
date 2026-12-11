@@ -8,7 +8,7 @@ shared links that open the right screen, and releases you can patch over the air
 
 AI assistants write Flutter code fast. What they don't know is what a **shippable** mobile app
 needs, so that knowledge usually arrives one bug report at a time. This repository puts it in
-writing: 21 project rules and 35 focused skills, all generic — no app names, no project documents.
+writing: 21 project rules and 36 focused skills, all generic — no app names, no project documents.
 Each skill starts with a **Look first** step, so the assistant learns *your* code's conventions
 before it changes anything.
 
@@ -65,6 +65,8 @@ before it changes anything.
 **Ship fast, safely**
 - Shorebird-friendly: changes stay Dart-only where possible, so fixes go out as patches.
 - development / staging / production flavors, release signing and versioning, a release checklist.
+- Debug tooling that never ships: Alice and other HTTP inspectors wired only into development and
+  staging builds, with a check that the production build doesn't contain them.
 - A repository that resists supply-chain attacks: git hooks, secret and code scanning, and AI
   tooling kept off release branches.
 
@@ -105,7 +107,7 @@ Your project should now look like this (only the parts you copied):
 
 ```
 your_app/
-  .claude/skills/        35 skills (used by all three assistants)
+  .claude/skills/        36 skills (used by all three assistants)
   .cursor/rules/         Cursor rules
   scripts/               sync_cursor_rules.py (Cursor)
   CLAUDE.md              Claude Code rules
@@ -185,7 +187,7 @@ The same idea applies to your app: see the `single-source-of-truth` skill.
 | Stage | Skills | Libraries / tools |
 |---|---|---|
 | **1. App baseline** | `app-essentials` · `splash-launch-gate` · `onboarding` · `auth-login` · `app-shell-navigation` · `routing-deep-links` · `push-notifications` · `settings-screen` | remote config, lottie, OAuth 2 / PKCE, flutter_secure_storage, App Links / Universal Links, firebase_messaging, flutter_local_notifications |
-| **2. Data, lists and offline** | `networking-api` · `api-contract-alignment` · `pagination` · `local-storage` · `remote-config` · `search` | dio (+ token interceptors), connectivity_plus, xml, alice, shared_preferences, sqflite, firebase_remote_config |
+| **2. Data, lists and offline** | `networking-api` · `http-inspector` · `api-contract-alignment` · `pagination` · `local-storage` · `remote-config` · `search` | dio (+ token interceptors), connectivity_plus, xml, alice / chucker_flutter / talker_dio_logger (dev and staging only), shared_preferences, sqflite, firebase_remote_config |
 | **3. Screens and experience** | `ui-layout-widgets` · `localization-theming` · `accessibility-inclusion` · `animations-performance` · `images-video-webview` · `links-sharing-device-info` · `app-tour` | flutter_svg, shimmer, lottie, HTML rendering, gen-l10n, intl, cached_network_image, video_player, chewie, webview_flutter, url_launcher, share_plus, showcaseview |
 | **4. Architecture** | `architecture-mvvm` · `state-management-bloc` · `dependency-injection` · `modular-architecture` · `single-source-of-truth` | fpdart, equatable, flutter_bloc, get_it, injectable, build_runner |
 | **5. Shipping and platforms** | `firebase-core-analytics-crashlytics` · `flavors-environments` · `android-native` · `ios-native` · `shorebird-release` | firebase_analytics, firebase_crashlytics, BigQuery export, Gradle flavors, Xcode schemes, Shorebird |
@@ -256,7 +258,7 @@ CLAUDE.md          the rules — read automatically by Claude Code
 GEMINI.md          the same rules — read automatically by Gemini CLI
 .cursor/rules/     the same rules + one rule per skill — read automatically by Cursor
 SKILLS.md          the rules as a one-page checklist
-.claude/skills/    35 skills, one folder each (index: .claude/skills/README.md)
+.claude/skills/    36 skills, one folder each (index: .claude/skills/README.md)
 scripts/           sync_cursor_rules.py — regenerates .cursor/rules/ from CLAUDE.md and the skills
 LICENSE            MIT
 ```

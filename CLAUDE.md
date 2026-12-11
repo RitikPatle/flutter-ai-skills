@@ -136,7 +136,9 @@ store release. Details: `.claude/skills/shorebird-release/`.
 ### 16. Repository security
 Activate the git hooks on every clone, never bypass them with `--no-verify`, keep secrets and
 editor auto-run config (`.vscode/`) out of git, and treat any unexpected auto-run task or Gradle
-command as an attack. Details: `.claude/skills/security/`.
+command as an attack. Debug tooling — HTTP inspectors such as Alice, network loggers — is wired
+only from the development and staging entry points, so production builds don't contain it at all.
+Details: `.claude/skills/security/`, `.claude/skills/http-inspector/`.
 
 ### 17. Tests come after functionality
 Write tests, but only after the feature or fix works. Don't lead with tests or block on them unless

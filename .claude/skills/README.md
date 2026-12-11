@@ -27,6 +27,7 @@ pre-release audit.
 |---|---|
 | `networking-api` | dio, app vs external client, alice, connectivity_plus, xml, http_mock_adapter |
 | `api-contract-alignment` | Matching DTOs to real API data, mock = real shape, backend change requests |
+| `http-inspector` | Alice and other HTTP inspectors/loggers in development and staging only; never in production builds |
 | `pagination` | page/per_page, has-more rule, PagedList, load-more state, footer and retry, include= blocks |
 | `local-storage` | shared_preferences, sqflite, path, caching |
 | `remote-config` | firebase_remote_config keys, defaults, realtime updates |
