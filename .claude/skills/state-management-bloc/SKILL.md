@@ -15,6 +15,12 @@ app root for Cubits that are already app-wide before creating a new one.
 - **Screens that load:** a `sealed` family — `XLoading`, `XLoaded(data)`, `XError(message?)` —
   rendered with an exhaustive `switch`.
 - **Long-lived state with many fields:** one Equatable class with `copyWith`.
+- **A page with independently loaded sections** (header + list, detail + related): one Cubit (or
+  one state slot) per section, each with its own loading / loaded / unavailable cases, so one
+  failure can't replace the whole page with an error state. See `ui-layout-widgets` → "One failing
+  part never breaks the page".
+- **Paginated lists:** the loaded state carries `page`, `hasMore`, `isLoadingMore` and
+  `loadMoreFailed`; see the `pagination` skill.
 - **Adding a field:** update the constructor default, `copyWith` **and** `props` together. A field
   missing from `props` makes new states look equal, so nothing rebuilds.
 

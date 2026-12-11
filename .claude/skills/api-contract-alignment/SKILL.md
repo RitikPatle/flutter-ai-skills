@@ -18,6 +18,13 @@ source. Get a **real** response (or the backend's sample) for the endpoint you'r
   (`image` / `image_url` / `thumbnail`); numbers that arrive as strings; unknown enum values fall
   back to a safe default instead of crashing.
 - `toEntity()` applies all defaults in one place.
+- **Unknown is not zero.** Counts and stats stay nullable through to the entity; the UI hides a
+  null instead of showing 0. Negative or unreadable numbers become null.
+- **No new endpoint when an existing one can carry it.** Extend it with query parameters (filters,
+  `page`/`per_page`, `include=…` for an extra block in the same response) or optional body fields
+  on an existing upsert. A new endpoint is for genuinely new data with its own lifecycle.
+- **Pass what the page already knows into `toEntity()`** (e.g. the name a profile was opened with),
+  so a sparse response still produces a usable entity.
 - **Mock = real shape.** The mock data source returns JSON shaped exactly like the real API, so
   switching to real data doesn't change parsing.
 - New endpoint: add the constant, a network and a mock data source, and a parsing test with a real

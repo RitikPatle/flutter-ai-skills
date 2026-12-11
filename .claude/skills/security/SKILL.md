@@ -34,6 +34,18 @@ description: Security for a Flutter app and its repository — secrets, safe net
 
 Ask only when needed, explain why, handle "denied". A new permission is a native change.
 
+- Explain in the app (a short sheet) **before** the OS prompt, at the moment the feature is used.
+- "Denied forever" (Android) / denied (iOS): the feature degrades gracefully and offers a link to
+  the system settings; never ask in a loop.
+- **iOS App Tracking Transparency:** only if the app tracks users across other companies' apps or
+  sites (some ad and attribution SDKs). Ask before any tracking starts; everything works if refused.
+
+### Store privacy declarations
+
+Google Play's Data safety form and the App Store privacy labels must match what the app and its
+SDKs really collect (analytics, crash reports, device ids, ads). Update them whenever a new SDK or
+data field is added.
+
 ## Part 2 — In the repository
 
 ### Guards to have

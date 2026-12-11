@@ -39,6 +39,32 @@ asset file needs a store release if the app uses over-the-air patches.
 - Error widget with a retry callback and localized text; a real empty state, not a blank screen.
 - `lottie` for designed animations (e.g. a splash); keep files small.
 
+## One failing part never breaks the page
+
+A page is made of sections (a header, a list, related items, an ad, a ticker). Each one loads,
+fails and recovers **on its own**. One missing value or failed call must never turn the whole page
+into an error screen, a red screen or a null crash.
+
+- **Give each independently loaded section its own state**: its own Cubit or its own state field,
+  with its own loading / loaded / unavailable cases. The page combines them; it never waits for all
+  of them or fails when one fails.
+- **Choose what a failed section shows, per section:**
+  - It has a useful fallback from what the page already knows → show that (e.g. a profile header
+    falls back to the name and first-letter avatar the page was opened with).
+  - It is the page's main content → show an inline error with Retry *inside that section*; the rest
+    of the page stays usable.
+  - It is optional extra (stats, related items, an ad, a badge) → hide it. No empty box, no
+    "0" for an unknown count.
+- **Every field is optional in the UI.** Draw a line, chip, count or image only when its value
+  exists and is valid (`if (x case final value?)`); fall back to an initial, an icon or nothing.
+  Never `!` a value that came from the network.
+- **Images always have a fallback** (`errorFallback` / initials / icon), never a broken-image box
+  on a profile or tile.
+- **Pull-to-refresh reloads every section**, and a section that already has data keeps showing it
+  if the refresh fails.
+- **Test it:** for each section, a widget test where only that section's call fails, asserting the
+  other sections still render and `tester.takeException()` is null.
+
 ## HTML content (flutter_widget_from_html_core, html)
 
 - Clean first with `package:html`: detect real HTML, remove `<script>`, upgrade `http://` media,

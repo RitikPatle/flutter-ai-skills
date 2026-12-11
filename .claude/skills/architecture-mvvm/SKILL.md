@@ -52,6 +52,10 @@ features/<feature>/
 | A ViewModel reusing another feature's use case | IO or platform calls inside widgets |
 | Cross-cutting features (e.g. ads) used everywhere | `domain/` importing Flutter, HTTP clients or `data/` |
 
+How features stay independent as the app grows (dependency direction, how features talk, shared
+and core boundaries): `modular-architecture`. One owner for every piece of state, data and
+config: `single-source-of-truth`.
+
 ## Data rules
 
 - **DTO fields are all nullable**; parsing never throws on a missing or wrong-typed value.

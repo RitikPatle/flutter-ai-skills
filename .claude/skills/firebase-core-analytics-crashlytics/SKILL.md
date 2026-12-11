@@ -24,7 +24,15 @@ reporting wrapper service.
 
 - Automatic events (installs, sessions, screen views) need no code.
 - Custom events: `snake_case` names, few parameters, **no personal data**; log only after the
-  action really succeeded. Keep a short list of event names in the code as constants.
+  action really succeeded. Keep every event in one typed wrapper (an abstract `AppAnalytics` with a
+  method per event, a Firebase implementation that never throws), called from ViewModels, so tests
+  use a recording fake and event names stay a stable contract for whoever queries them.
+- Limits the wrapper enforces: string values ≤ 100 characters, user property values ≤ 36, no nulls.
+- `setUserId` with the same opaque device id the API receives, so exported rows join backend tables.
+- Reading time: log a view when content comes on screen and a read with capped seconds when it
+  leaves; no timers or polling.
+- Data reaches the console only when Google Analytics is enabled on the Firebase project; extract it
+  with the BigQuery export.
 
 ## Crashlytics (firebase_crashlytics)
 

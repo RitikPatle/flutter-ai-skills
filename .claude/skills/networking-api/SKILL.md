@@ -27,6 +27,12 @@ the response envelope, and the exception → failure mapper. Find the mock/real 
 - **"No" vs "couldn't ask":** an error *with* a response can be a real answer (404 = not
   available → return false); without a response it's a network failure → rethrow.
 
+## Paginated lists
+
+Every list request sends `page` and `per_page`, and the response's `pagination` block decides
+whether more pages exist. The full data-to-UI rules (page DTO, `PagedList`, load-more state,
+footer, retry, de-duplication) are in the `pagination` skill.
+
 ## Connectivity (connectivity_plus)
 
 Use it to show an offline screen or banner app-wide. Don't pre-check before every request — let

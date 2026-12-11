@@ -30,7 +30,13 @@ Parse a URL into a `sealed` action, then act on it in one place:
 | Open in in-app browser | your own site's pages the app doesn't show natively — avoids a deep-link loop back into the app |
 | Open external browser | everything else |
 
-- Notification taps, links inside article HTML, and OS deep links all use the same handler.
+- Notification taps, links inside HTML content, and OS deep links all use the same handler.
+- Links from outside the app (OS deep links, notification taps) go through one coordinator that
+  holds the latest until the main shell is showing, after splash, onboarding and the first-run tour.
+  Cold starts keep splash as the only initial route (`onGenerateInitialRoutes`); warm links are
+  taken in `didPushRouteInformation` before `MaterialApp` would push the raw path as a route name.
+- Verified links need the site files too: `/.well-known/assetlinks.json` (Android) and
+  `/.well-known/apple-app-site-association` (iOS), on every host the app claims.
 - New URL pattern = handler change + a parsing test. Never parse URLs inside pages.
 - Treat every incoming link as untrusted: only known actions, nothing executed from the URL.
 

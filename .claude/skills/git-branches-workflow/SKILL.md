@@ -30,8 +30,24 @@ variable (e.g. `CICD_ENABLED=false`) can pause the builds.
 
 ## Never leaves `development`
 
-AI-assistant config: `CLAUDE.md`, `GEMINI.md`, `SKILLS.md`, `.claude/`, `.gemini/`. Strip them when
+AI-assistant config: `CLAUDE.md`, `GEMINI.md`, `SKILLS.md`, `.claude/`, `.gemini/`, `.cursor/`. Strip them when
 promoting; a pre-push hook and a CI guard should block it if missed.
+
+This is what the "**Branch scope**" note at the top of `CLAUDE.md`, `GEMINI.md` and `SKILLS.md`
+means. Why:
+
+- **They are tools for building the app, not part of it.** Nothing in them is compiled into the
+  app, so release branches don't need them.
+- **Release branches are what others receive.** `staging`, `production` and `main` are what
+  testers, clients and store builds take. Internal working rules, prompts and notes about the
+  team's process don't belong in that hand-over.
+- **They can expose more than code.** These files describe internal workflows, project decisions
+  and sometimes infrastructure details; keeping them on one branch limits who sees them.
+- **Release history stays clean.** A promotion is one squash commit of app code only, so a diff
+  between releases shows product changes, not edits to assistant instructions.
+
+If one of these files is ever found on a release branch: delete it there in a separate commit, and
+check the pre-push hook and CI guard are active.
 
 ## Never committed anywhere
 
@@ -45,7 +61,7 @@ promotion)`:
 
 1. `git switch <branch> && git pull`
 2. Bring in development's tree, excluding the AI config.
-3. Check `git ls-files CLAUDE.md GEMINI.md SKILLS.md .claude .gemini` prints nothing.
+3. Check `git ls-files CLAUDE.md GEMINI.md SKILLS.md .claude .gemini .cursor` prints nothing.
 4. Commit; push only when asked. Usually staging first, then production and main.
 
 ## Commits

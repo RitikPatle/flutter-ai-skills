@@ -16,7 +16,10 @@ the app-icon service.
 - **Language:** toggle between supported languages (app-wide locale Cubit, saved).
 - **Links:** rows to the app's other sections — hidden when the feature
   is disabled by remote config.
-- **Static pages:** about, privacy policy.
+- **Static pages:** about, privacy policy, terms.
+- **Contact and social links:** support email/phone and the official social accounts, from remote
+  config so they can change without a release; a row is hidden when its value is empty or invalid.
+- **Account** (if the app has sign-in): profile, logout, delete account (see `auth-login`).
 - **App version** from `package_info_plus` via a use case.
 
 ## Static content pages
