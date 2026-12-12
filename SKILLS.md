@@ -50,6 +50,8 @@ Quick-reference version of [CLAUDE.md](CLAUDE.md), [GEMINI.md](GEMINI.md) and th
 - [ ] **19. No self-verify by running the app**: report what was done; the user checks on a device.
 - [ ] **20. Plain-language summary** at the end, including whether it's patchable.
 - [ ] **21. README stays current** when files move or the architecture changes.
+- [ ] **22. Rule conflicts**: never a silent exception — ask, recommending the standard way;
+      if no one can be asked, do the standard way and flag it.
 
 ---
 Author: Ritik Patle · Copyright © 2026 Ritik Patle · Free to use under the MIT License

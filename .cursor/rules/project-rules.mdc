@@ -172,6 +172,14 @@ won't read the diff. Say whether the change can ship as an over-the-air patch (r
 ### 21. Keep the README current
 When files move, get added or removed, or the architecture changes, update the README to match.
 
+### 22. When a rule conflicts with the task
+If following a rule or skill would block the task, or two rules point different ways, never make a
+silent exception. Stop and ask one short question: name the rule, the conflict and the options,
+with the standard way first and recommended — the rule as written, or, where the rules are silent,
+the documented Flutter/Dart convention. If no one can be asked (a non-interactive run), do the
+standard way and flag the conflict in the summary. An approved exception covers that task only;
+if it should become the norm, update the rule or skill (rule 14).
+
 ---
 Author: Ritik Patle · Copyright © 2026 Ritik Patle · Free to use under the MIT License
 (see `LICENSE`).

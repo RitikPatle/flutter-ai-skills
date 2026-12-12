@@ -8,7 +8,7 @@ shared links that open the right screen, and releases you can patch over the air
 
 AI assistants write Flutter code fast. What they don't know is what a **shippable** mobile app
 needs, so that knowledge usually arrives one bug report at a time. This repository puts it in
-writing: 21 project rules and 36 focused skills, all generic — no app names, no project documents.
+writing: 22 project rules and 36 focused skills, all generic — no app names, no project documents.
 Each skill starts with a **Look first** step, so the assistant learns *your* code's conventions
 before it changes anything.
 
@@ -229,6 +229,7 @@ Same order everywhere — `CLAUDE.md`, `GEMINI.md`, `SKILLS.md` and `.cursor/rul
 19. Don't "verify" by running the app — the developer checks on a device.
 20. Finish with a short plain-language summary, including whether it can ship as a patch.
 21. Keep the README in step with the code.
+22. When a rule conflicts with the task, ask — recommending the standard way — never a silent exception.
 
 ---
 
