@@ -1,6 +1,6 @@
 ---
 name: testing
-description: Testing a Flutter app — what to test at each layer, flutter_test widget tests through one pumpApp helper, mocktail mocks in one place, bloc_test for Cubits, http_mock_adapter for network code, regression tests that fail without the fix, common pitfalls, and the pre-release checklist. Use when writing or fixing tests, after finishing a feature or fix, or before a release.
+description: Testing a Flutter app — what to test at each layer, flutter_test widget tests through one pumpApp helper, mocktail mocks in one place, bloc_test for Cubits, http_mock_adapter for network code, overlapping/floating widgets (hit-testing while covered, taps on the right layer, drag bounds), null-field input, regression tests that fail without the fix, common pitfalls, and the pre-release checklist. Use when writing or fixing tests, after finishing a feature or fix, or before a release.
 ---
 
 # Testing (flutter_test, mocktail, bloc_test, http_mock_adapter)
@@ -31,6 +31,21 @@ running the app yourself.
 - One `pumpApp(widget)` that wraps the widget in the app's theme, localizations and app-wide Cubits
   (with mocked use cases). Add new app-wide Cubits there.
 - Fakes for platform plugins (e.g. a fake video player platform).
+
+## Overlapping widgets and null input
+
+- **Overlap:** when one widget can cover another (floating player, popup, expanded menu), assert
+  `find.byType(TheCoveredWidget).hitTestable()` is `findsNothing` while something covers it and
+  `findsOneWidget` once it's clear. Tap the overlapping widget's own control (e.g. its mute/close
+  icon) and assert only its own state changes, not the widget underneath. Drag a movable floating
+  widget past every edge and assert it never ends up fully off-screen.
+- **Null input:** build the widget/page from an entity with every optional field absent (or a DTO
+  missing every optional key) and assert it renders its fallback — not a blank gap, a literal
+  `"null"` on screen, or a thrown error — with `tester.takeException()` still null.
+- **User-facing vs technical message:** a widget test that feeds a failure with no user-safe
+  message asserts the generic localized copy is shown, never the raw exception text or a status
+  code; it does not assert on anything sent to crash reporting (that's a unit test on the reporter
+  itself, not a widget test).
 
 ## Pitfalls
 

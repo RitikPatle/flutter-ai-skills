@@ -62,6 +62,8 @@ config: `single-source-of-truth`.
   `toEntity()` applies defaults, so entities are non-null and safe.
 - Repositories wrap every call in `try/catch` and return `Left(mapError(e))`.
 - `Failure` carries only server-provided text; the View shows its own localized message otherwise.
+  Full rule for keeping technical detail out of the UI and in crash reporting instead:
+  `networking-api`.
 
 ## New feature checklist
 

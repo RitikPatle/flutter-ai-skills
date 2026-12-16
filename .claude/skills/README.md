@@ -16,7 +16,7 @@ pre-release audit.
 | `splash-launch-gate` | One launch screen, splash page, maintenance / forced / optional update |
 | `onboarding` | Language picker, optional interest picker, intro slides, hand-over to the app |
 | `auth-login` | OAuth 2 / PKCE login, secure token storage, refresh rotation, request queue during refresh |
-| `app-shell-navigation` | Top-level sections, tabs/rail/drawer, optional action menu, offline gate, exit dialog |
+| `app-shell-navigation` | Top-level sections, tabs/rail/drawer, optional action menu, offline gate, exit dialog, app-wide overlays that fade and stop being tappable when covered |
 | `routing-deep-links` | Named routes, pushed pages, one link handler for every kind of link |
 | `push-notifications` | firebase_messaging, flutter_local_notifications, tap routing |
 | `settings-screen` | Theme/language toggles, legal and static pages, contact and social links, account, app-icon picker |
@@ -25,19 +25,20 @@ pre-release audit.
 
 | Skill | Covers |
 |---|---|
-| `networking-api` | dio, app vs external client, alice, connectivity_plus, xml, http_mock_adapter |
+| `networking-api` | dio, app vs external client, alice, connectivity_plus, xml, http_mock_adapter, user-facing vs technical error detail |
 | `api-contract-alignment` | Matching DTOs to real API data, mock = real shape, backend change requests |
 | `http-inspector` | Alice and other HTTP inspectors/loggers in development and staging only; never in production builds |
 | `pagination` | page/per_page, has-more rule, PagedList, load-more state, footer and retry, include= blocks |
 | `local-storage` | shared_preferences, sqflite, path, caching |
 | `remote-config` | firebase_remote_config keys, defaults, realtime updates |
 | `search` | Debounced search, filter chips, stale results |
+| `repeated-api-calls` | One call in flight per action, double-tap/debounce guards, no automatic retry loops, stale responses |
 
 ## 3. Screens and experience
 
 | Skill | Covers |
 |---|---|
-| `ui-layout-widgets` | Layouts, overflow fixes, icons, flutter_svg, shimmer, lottie, HTML content |
+| `ui-layout-widgets` | Layouts, overflow fixes, icons, flutter_svg, per-section shimmer skeletons, adaptive empty/error messages, overlapping/floating widgets, lottie, HTML content |
 | `localization-theming` | ARB/intl text, runtime language switch, colours, light/dark, fonts |
 | `accessibility-inclusion` | Semantics, tap targets, contrast, reduced motion, low-end devices |
 | `animations-performance` | Motion, TickerMode, jank, memory, isolates |
@@ -70,7 +71,7 @@ pre-release audit.
 | Skill | Covers |
 |---|---|
 | `security` | App security plus git hooks, payload guards, secret and code scanning |
-| `testing` | flutter_test, mocktail, bloc_test, http_mock_adapter, release checks |
+| `testing` | flutter_test, mocktail, bloc_test, http_mock_adapter, overlap/hit-testing, null-field input, release checks |
 | `code-quality-review` | Naming, widgets, async, Dart 3, comments, lints, review process |
 | `git-branches-workflow` | Branches, promotion, what never leaves development, commit rules |
 

@@ -1,5 +1,5 @@
 ---
-description: "Testing a Flutter app — what to test at each layer, flutter_test widget tests through one pumpApp helper, mocktail mocks in one place, bloc_test for Cubits, http_mock_adapter for network code, regression tests that fail without the fix, common pitfalls, and the pre-release checklist. Use when writing or fixing tests, after finishing a feature or fix, or before a release."
+description: "Testing a Flutter app — what to test at each layer, flutter_test widget tests through one pumpApp helper, mocktail mocks in one place, bloc_test for Cubits, http_mock_adapter for network code, overlapping/floating widgets (hit-testing while covered, taps on the right layer, drag bounds), null-field input, regression tests that fail without the fix, common pitfalls, and the pre-release checklist. Use when writing or fixing tests, after finishing a feature or fix, or before a release."
 globs:
 alwaysApply: false
 ---

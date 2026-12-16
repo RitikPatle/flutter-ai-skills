@@ -42,6 +42,10 @@ reporting wrapper service.
   everywhere; never `print`.
 - Useful custom keys: flavor, app version, Shorebird patch number (see `shorebird-release`),
   memory use on low-memory warnings.
+- Record a failed API call as a non-fatal error whose message names the endpoint and status (so
+  the console groups by issue, not by a random exception string), with everything needed to debug
+  it passed as `information` — no device id, token, request body or query values. This is the only
+  place that technical detail should go; the UI never shows it. Full rule: `networking-api`.
 - If release builds are obfuscated, upload the symbol files for every release.
 
 ---

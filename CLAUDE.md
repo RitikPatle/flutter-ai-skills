@@ -51,10 +51,14 @@ Document every new parameter in the API documentation. Details:
 
 ### 5. One failing part never breaks the page
 Each independently loaded section of a screen (header, list, related items, ads, banners) has its
-own state and fails on its own: a fallback from what the page already knows, an inline retry for
-the main content, or hidden if it's optional. A missing value or failed call must never become a
-whole-page error, a red screen or a null crash. Never `!` a value that came from the network.
-Details: `.claude/skills/ui-layout-widgets/`.
+own state, its own loading placeholder shaped like what it replaces (never one shared app-wide
+spinner for independent sections), and fails on its own: a fallback from what the page already
+knows, an inline retry for the main content, or hidden if it's optional. A missing value or failed
+call must never become a whole-page error, a red screen or a null crash. Never `!` a value that
+came from the network. Users see only calm, localized copy for a failure or an empty result;
+technical detail (status code, endpoint, server code, timing) goes to crash reporting only, never a
+SnackBar, dialog or on-screen text. Details: `.claude/skills/ui-layout-widgets/`,
+`.claude/skills/networking-api/`.
 
 ### 6. Lists are paginated
 Every list that loads from an API sends `page`/`per_page`, loads the next page before the user
@@ -142,8 +146,10 @@ Details: `.claude/skills/security/`, `.claude/skills/http-inspector/`.
 
 ### 17. Tests come after functionality
 Write tests, but only after the feature or fix works. Don't lead with tests or block on them unless
-the user asks for TDD. A regression test must fail without the fix. Details:
-`.claude/skills/testing/`.
+the user asks for TDD. A regression test must fail without the fix. Widgets that can overlap
+(floating players, popups, menus) get a test that the covered one stops being hit-testable while
+covered and resumes after; widgets with optional fields get a test with every optional field null.
+Details: `.claude/skills/testing/`.
 
 ## Part 4 — How the assistant works with the team
 

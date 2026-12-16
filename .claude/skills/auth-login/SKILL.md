@@ -48,7 +48,8 @@ one exists, the auth endpoints in the API doc, and how the app decides it is sig
   token, see the refresh fail, and try to refresh again, round and round. The refresh client only
   sends the refresh token to the token endpoint.
 - **One refresh at a time.** Keep a single in-flight refresh (`Completer`/`Future` field); every
-  caller that needs a fresh token awaits the same one.
+  caller that needs a fresh token awaits the same one. The same single-in-flight shape applies to
+  any other call two callers might trigger at once: `repeated-api-calls`.
 
 ## When a token has expired (401 / the API's "token expired" code)
 

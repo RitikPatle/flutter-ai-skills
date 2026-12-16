@@ -1,6 +1,6 @@
 ---
 name: ui-layout-widgets
-description: Building and fixing screens — Row/Column-first layouts, fixing overflow and unbounded-size errors, matching a screenshot or design, safe areas and floating bars, choosing icons (Material, Cupertino, flutter_svg) without new assets, loading skeletons with shimmer, lottie animations, and rendering HTML content with flutter_widget_from_html_core and html. Use for any UI build, layout bug, overflow, icon choice, skeleton, or HTML rendering.
+description: Building and fixing screens — Row/Column-first layouts, fixing overflow and unbounded-size errors, matching a screenshot or design, safe areas and floating bars, choosing icons (Material, Cupertino, flutter_svg) without new assets, a separate loading skeleton per section with shimmer, adaptive empty/error messages (calm user copy vs. technical detail kept out of the UI), overlapping/floating widgets and hit-testing while covered, lottie animations, and rendering HTML content with flutter_widget_from_html_core and html. Use for any UI build, layout bug, overflow, icon choice, skeleton, loading state, empty/error message, overlapping widget, or HTML rendering.
 ---
 
 # UI layout and widgets
@@ -34,10 +34,51 @@ asset file needs a store release if the app uses over-the-air patches.
 
 ## Loading, empty and error
 
-- Skeletons in each feature's `shimmers/`; one shared shimmer animation per skeleton (not one per
-  box); still shapes when the OS asks for reduced motion.
-- Error widget with a retry callback and localized text; a real empty state, not a blank screen.
+- **Every independently loaded section has its own loading placeholder** — never one shared or
+  app-wide spinner blocking unrelated sections while only one of them is actually loading. Name it
+  `<Thing>Skeleton` in that feature's `shimmers/`, shaped like the real widget it stands in for
+  (same image ratio, same line widths and gaps), built from one shared shimmer-box/shimmer-group
+  primitive so every skeleton on screen pulses together — never one shimmer animation per box.
+  Still shapes when the OS asks for reduced motion.
+- A skeleton for a page's very first load (nothing above it bounds its height yet) wraps itself in
+  its own `SafeArea` + scroll view; the same shape reused inside an already-scrollable/`Expanded`
+  slot (e.g. switching tabs or category) does not need either — a short comment says which case it
+  is, so the difference isn't "fixed" by accident later.
+- **Error and empty states share one adaptive widget**, sized from its parent's constraints: a
+  compact row for a ticker/chip/banner, a card for a mid-size section, a full animated view for a
+  whole page — so every section gets a message that fits instead of overflowing or leaving a gap.
+  Give the two cases a different tone and action: an empty/"nothing found" result reads as a normal
+  state with a **Refresh** action; a real failure reads as a problem with a **Retry** action and a
+  callback.
+- **What the user sees is never the technical reason.** Default to calm, localized copy ("Couldn't
+  load — try again"); show the server's own text only when the server wrote it *for* an end user
+  (e.g. a validation message) — never a raw exception, stack trace, status code or host name. The
+  technical detail still has to exist for debugging; see `networking-api` for where it goes
+  instead, and never into the widget tree.
 - `lottie` for designed animations (e.g. a splash); keep files small.
+
+## Floating and overlapping widgets
+
+Anything that can sit on top of other content — a floating mini player, a popup/sticky ad, an
+expanded action menu, a dragged card — has to behave like it's really on top, not just drawn on top:
+
+- **Hidden means untappable.** When one floating element is covered by another (a menu opens over
+  a mini player, a dialog opens over a banner), fade the covered one out **and** wrap it in
+  `IgnorePointer`/`AbsorbPointer` at the same time, so taps pass through to whatever is now on top.
+  Opacity alone still lets a tap meant for the new top layer silently hit the widget underneath.
+- **A draggable floating widget clamps to the screen.** It can follow the finger 1:1, including
+  partway past an edge while dragging, but never ends up fully off-screen — clamp its resting
+  position so some part is always visible and reachable.
+- **A tap on the floating widget's own control must not reach what's behind it** (e.g. tapping its
+  mute or close icon toggles the player itself, not a card underneath). Give that control its own
+  sized hit area, not the whole stack.
+- App-wide floating elements (mini player, sticky banner, action menu) coordinate through a shared
+  "something is covering me" flag rather than guessing from widget-tree order. Full rules for
+  app-wide overlays: `app-shell-navigation`.
+- **Test it:** `find.byType(TheCoveredWidget).hitTestable()` finds nothing while something covers
+  it, and finds it again once uncovered; a tap on the overlapping widget's own control changes only
+  its own state; a drag gesture pushed far past every edge still leaves part of the widget
+  on-screen. Details: `testing`.
 
 ## One failing part never breaks the page
 
@@ -64,6 +105,9 @@ into an error screen, a red screen or a null crash.
   if the refresh fails.
 - **Test it:** for each section, a widget test where only that section's call fails, asserting the
   other sections still render and `tester.takeException()` is null.
+- **Test it for null too:** build the same widget/page from an entity with every optional field
+  absent and assert it renders its fallback (an initial, an icon, a hidden chip — not a blank gap,
+  a `null` string on screen, or a crash) with `tester.takeException()` still null.
 
 ## HTML content (flutter_widget_from_html_core, html)
 

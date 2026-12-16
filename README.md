@@ -107,7 +107,7 @@ Your project should now look like this (only the parts you copied):
 
 ```
 your_app/
-  .claude/skills/        36 skills (used by all three assistants)
+  .claude/skills/        37 skills (used by all three assistants)
   .cursor/rules/         Cursor rules
   scripts/               sync_cursor_rules.py (Cursor)
   CLAUDE.md              Claude Code rules
@@ -187,7 +187,7 @@ The same idea applies to your app: see the `single-source-of-truth` skill.
 | Stage | Skills | Libraries / tools |
 |---|---|---|
 | **1. App baseline** | `app-essentials` · `splash-launch-gate` · `onboarding` · `auth-login` · `app-shell-navigation` · `routing-deep-links` · `push-notifications` · `settings-screen` | remote config, lottie, OAuth 2 / PKCE, flutter_secure_storage, App Links / Universal Links, firebase_messaging, flutter_local_notifications |
-| **2. Data, lists and offline** | `networking-api` · `http-inspector` · `api-contract-alignment` · `pagination` · `local-storage` · `remote-config` · `search` | dio (+ token interceptors), connectivity_plus, xml, alice / chucker_flutter / talker_dio_logger (dev and staging only), shared_preferences, sqflite, firebase_remote_config |
+| **2. Data, lists and offline** | `networking-api` · `http-inspector` · `api-contract-alignment` · `pagination` · `local-storage` · `remote-config` · `search` · `repeated-api-calls` | dio (+ token interceptors), connectivity_plus, xml, alice / chucker_flutter / talker_dio_logger (dev and staging only), shared_preferences, sqflite, firebase_remote_config |
 | **3. Screens and experience** | `ui-layout-widgets` · `localization-theming` · `accessibility-inclusion` · `animations-performance` · `images-video-webview` · `links-sharing-device-info` · `app-tour` | flutter_svg, shimmer, lottie, HTML rendering, gen-l10n, intl, cached_network_image, video_player, chewie, webview_flutter, url_launcher, share_plus, showcaseview |
 | **4. Architecture** | `architecture-mvvm` · `state-management-bloc` · `dependency-injection` · `modular-architecture` · `single-source-of-truth` | fpdart, equatable, flutter_bloc, get_it, injectable, build_runner |
 | **5. Shipping and platforms** | `firebase-core-analytics-crashlytics` · `flavors-environments` · `android-native` · `ios-native` · `shorebird-release` | firebase_analytics, firebase_crashlytics, BigQuery export, Gradle flavors, Xcode schemes, Shorebird |
@@ -259,7 +259,7 @@ CLAUDE.md          the rules — read automatically by Claude Code
 GEMINI.md          the same rules — read automatically by Gemini CLI
 .cursor/rules/     the same rules + one rule per skill — read automatically by Cursor
 SKILLS.md          the rules as a one-page checklist
-.claude/skills/    36 skills, one folder each (index: .claude/skills/README.md)
+.claude/skills/    37 skills, one folder each (index: .claude/skills/README.md)
 scripts/           sync_cursor_rules.py — regenerates .cursor/rules/ from CLAUDE.md and the skills
 LICENSE            MIT
 ```

@@ -1,6 +1,6 @@
 ---
 name: networking-api
-description: Calling a backend and third-party websites with dio — one configured app client vs a plain external client, response envelopes, mock vs real data sources switched by a dart-define, mapping errors to failures, telling "server said no" from "server unreachable", connectivity_plus, parsing XML feeds, a dev-only HTTP inspector (alice + alice_dio), and testing with http_mock_adapter. Use for any HTTP request, new endpoint, API error, timeout, or network test.
+description: Calling a backend and third-party websites with dio — one configured app client vs a plain external client, response envelopes, mock vs real data sources switched by a dart-define, mapping errors to failures, telling "server said no" from "server unreachable", keeping technical failure detail out of the UI and in crash reporting instead, connectivity_plus, parsing XML feeds, a dev-only HTTP inspector (alice + alice_dio), and testing with http_mock_adapter. Use for any HTTP request, new endpoint, API error, timeout, or network test.
 ---
 
 # Networking (dio, alice, connectivity_plus, xml, http_mock_adapter)
@@ -26,6 +26,17 @@ the response envelope, and the exception → failure mapper. Find the mock/real 
 - Data sources throw; repositories catch and map to `Failure`.
 - **"No" vs "couldn't ask":** an error *with* a response can be a real answer (404 = not
   available → return false); without a response it's a network failure → rethrow.
+
+## User-facing vs technical detail
+
+`Failure.message` carries only text the server wrote *for an end user* (already in the request's
+language); when it's null, the View shows its own localized copy for that failure type — never a
+raw exception, stack trace, status code or host name. Keep the technical side for debugging only:
+record a non-fatal crash report with a summary that names the endpoint and status (so the console
+groups issues per endpoint, e.g. `API 401 GET /articles [INVALID_TOKEN]`) plus method, host, path,
+status, server code, timing and request id — no device id, token, request body or query values.
+Never surface any of that in a SnackBar, dialog or on-screen text. Full rules for crash reporting:
+`firebase-core-analytics-crashlytics`; how the View renders the user-facing side: `ui-layout-widgets`.
 
 ## Paginated lists
 

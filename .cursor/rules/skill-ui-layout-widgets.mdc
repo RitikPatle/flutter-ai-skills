@@ -1,5 +1,5 @@
 ---
-description: "Building and fixing screens — Row/Column-first layouts, fixing overflow and unbounded-size errors, matching a screenshot or design, safe areas and floating bars, choosing icons (Material, Cupertino, flutter_svg) without new assets, loading skeletons with shimmer, lottie animations, and rendering HTML content with flutter_widget_from_html_core and html. Use for any UI build, layout bug, overflow, icon choice, skeleton, or HTML rendering."
+description: "Building and fixing screens — Row/Column-first layouts, fixing overflow and unbounded-size errors, matching a screenshot or design, safe areas and floating bars, choosing icons (Material, Cupertino, flutter_svg) without new assets, a separate loading skeleton per section with shimmer, adaptive empty/error messages (calm user copy vs. technical detail kept out of the UI), overlapping/floating widgets and hit-testing while covered, lottie animations, and rendering HTML content with flutter_widget_from_html_core and html. Use for any UI build, layout bug, overflow, icon choice, skeleton, loading state, empty/error message, overlapping widget, or HTML rendering."
 globs:
 alwaysApply: false
 ---

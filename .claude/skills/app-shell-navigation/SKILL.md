@@ -1,6 +1,6 @@
 ---
 name: app-shell-navigation
-description: The main app shell — top-level sections in tabs (bottom bar, nav rail or drawer) that keep their state, pausing hidden sections, an optional floating action menu, and the behaviour every main screen shares (offline gate, back-to-exit, app-wide overlays). Use when changing top-level navigation, tab behaviour, the exit flow, an action menu, or anything every main screen shares. For the list of must-have app behaviours, see `app-essentials`.
+description: The main app shell — top-level sections in tabs (bottom bar, nav rail or drawer) that keep their state, pausing hidden sections, an optional floating action menu, and the behaviour every main screen shares (offline gate, back-to-exit, app-wide overlays that fade and stop being tappable when another one covers them). Use when changing top-level navigation, tab behaviour, the exit flow, an action menu, or anything every main screen shares, including overlapping floating elements. For the list of must-have app behaviours, see `app-essentials`.
 ---
 
 # App shell and navigation
@@ -54,7 +54,11 @@ Each of these is optional; `app-essentials` says when an app needs it.
 - **Back from the first section:** an exit confirmation (`PopScope`), or return to the first
   section first if another one is selected.
 - **App-wide overlays** (banners, popups, mini players): mounted once at the app root or in the
-  shell, aware of each other, and paused during a first-run tour.
+  shell, aware of each other, and paused during a first-run tour. When one covers another, fade the
+  covered one out and make it untappable (`IgnorePointer`/`AbsorbPointer`) at the same time — never
+  just visually hidden, or a tap can fall through to it. A draggable one (e.g. a mini player)
+  follows the finger but stays clamped so part of it is always on-screen. Patterns and tests for
+  this: `ui-layout-widgets`, `testing`.
 - **Feedback for app-wide changes** (language, theme): a short, non-blocking confirmation.
 
 ---

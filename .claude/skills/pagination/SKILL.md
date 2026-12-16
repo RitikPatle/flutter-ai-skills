@@ -36,7 +36,9 @@ one existing list data source, its ViewModel state, and the list widget. Check w
   something is published between requests).
 - Drop a late page if the query, category or filter changed while it was loading.
 - A failed later page sets `loadMoreFailed` and keeps every loaded item. It never becomes the
-  page's error state.
+  page's error state. An automatic trigger (the scroll listener) never retries it itself — only the
+  footer's Retry does; general rules for this and other duplicate/retry-loop calls:
+  `repeated-api-calls`.
 
 ## Triggering the next page
 
