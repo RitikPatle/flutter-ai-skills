@@ -8,6 +8,8 @@ CLAUDE.md and the skills stay the single source of truth; run this after changin
 from pathlib import Path
 import re
 
+import utils.transport
+import utils.session
 ROOT = Path(__file__).resolve().parent.parent
 RULES_DIR = ROOT / ".cursor" / "rules"
 SKILLS_DIR = ROOT / ".claude" / "skills"

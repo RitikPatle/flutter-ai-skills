@@ -30,7 +30,8 @@ where the splash decides between onboarding and the main app.
 
 - Every move uses `pushReplacementNamed` — Back must never return to onboarding.
 - Text from localizations; slides work in every language and in landscape on tablets.
-- Reuse existing images or draw in code; new image files are new assets.
+- Reuse existing images or draw in code; new image files are new assets (patchable on Flutter
+  3.50.2+ releases, see `shorebird-release`).
 - No ViewModel needed if a page only uses the app-wide locale Cubit and a preference flag; a page
   that loads or saves data (the interest picker) gets its own.
 - Await the language change before leaving the language page, so the next page's requests already

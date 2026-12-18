@@ -8,11 +8,37 @@ shared links that open the right screen, and releases you can patch over the air
 
 AI assistants write Flutter code fast. What they don't know is what a **shippable** mobile app
 needs, so that knowledge usually arrives one bug report at a time. This repository puts it in
-writing: 22 project rules and 36 focused skills, all generic — no app names, no project documents.
+writing: 22 project rules and 37 focused skills, all generic — no app names, no project documents.
 Each skill starts with a **Look first** step, so the assistant learns *your* code's conventions
 before it changes anything.
 
 [MIT licensed](LICENSE) · works with **Claude Code**, **Gemini CLI** and **Cursor**
+
+---
+
+## Core skills — start here
+
+New to the repo? These twelve cover most of what a production app needs. Everything else is in the
+[skill map](#skill-map--in-the-order-an-app-is-built).
+
+| Skill | Why it comes first |
+|---|---|
+| `app-essentials` | The must-have checklist for a new app or a pre-release audit — start every project here |
+| `architecture-mvvm` | The layers and feature folders every other skill builds on |
+| `state-management-bloc` | ViewModels as Cubits: states, one-off actions, safe emits |
+| `auth-login` | OAuth 2 / PKCE, secure tokens, one queued refresh, one sign-out path |
+| `networking-api` | dio, app vs external client, errors mapped to failures, mock vs real data |
+| `api-contract-alignment` | Lenient DTOs that survive whatever the backend sends |
+| `pagination` | `page` / `per_page`, load-ahead, de-duplication, retry footer |
+| `ui-layout-widgets` | Layouts, per-section skeletons, calm error and empty states |
+| `shorebird-release` | Over-the-air patches (code and assets), percentage rollouts, release builds |
+| `security` | Secrets, safe networking, git hooks, payload and secret scanning |
+| `testing` | What to test at each layer, after the feature works |
+| `code-quality-review` | Naming, lints and a review process for every change |
+
+Also worth a look early: `splash-launch-gate` (maintenance and forced updates),
+`localization-theming`, `http-inspector` (a network inspector that never reaches production) and
+`firebase-core-analytics-crashlytics`.
 
 ---
 
@@ -63,12 +89,22 @@ before it changes anything.
 - Typed analytics the backend can query, Crashlytics with symbols for every release.
 
 **Ship fast, safely**
-- Shorebird-friendly: changes stay Dart-only where possible, so fixes go out as patches.
+- Shorebird over-the-air patches for Dart code and, on releases built with Flutter 3.50.2 or newer,
+  images and other assets — with the Flutter-version check, size limits and `--dry-run` spelled out.
+- Staged rollouts: every patch goes to 10% of users, then 50%, then 100% as crash reports stay
+  quiet, with a rollback if anything breaks and the patch number tagged on crash reports.
 - development / staging / production flavors, release signing and versioning, a release checklist.
-- Debug tooling that never ships: Alice and other HTTP inspectors wired only into development and
-  staging builds, with a check that the production build doesn't contain them.
+- Debug tooling that never ships: `net_inspector` (recommended), Alice and other HTTP inspectors
+  wired only into development and staging builds, with a CI check that production doesn't
+  contain them.
 - A repository that resists supply-chain attacks: git hooks, secret and code scanning, and AI
   tooling kept off release branches.
+
+**An assistant that behaves**
+- Asks before adding a package, never commits unless told, and finishes with a plain-language
+  summary of what changed and whether it can ship as a patch.
+- When a rule conflicts with the task it stops and asks, recommending the standard way — never a
+  silent exception.
 
 ---
 
@@ -165,6 +201,10 @@ Then:
 - *"Add maintenance mode and forced/optional updates following splash-launch-gate."*
 - *"Make the product list paginated following the pagination skill."*
 - *"Review the last change against the project rules and code-quality-review."*
+- *"Plan this patch with the shorebird-release skill: can it ship over the air, and how should I
+  roll it out?"*
+- *"Add an in-app network inspector for development and staging only, using the http-inspector
+  skill."*
 
 ### Single source of truth for these files
 
@@ -187,10 +227,10 @@ The same idea applies to your app: see the `single-source-of-truth` skill.
 | Stage | Skills | Libraries / tools |
 |---|---|---|
 | **1. App baseline** | `app-essentials` · `splash-launch-gate` · `onboarding` · `auth-login` · `app-shell-navigation` · `routing-deep-links` · `push-notifications` · `settings-screen` | remote config, lottie, OAuth 2 / PKCE, flutter_secure_storage, App Links / Universal Links, firebase_messaging, flutter_local_notifications |
-| **2. Data, lists and offline** | `networking-api` · `http-inspector` · `api-contract-alignment` · `pagination` · `local-storage` · `remote-config` · `search` · `repeated-api-calls` | dio (+ token interceptors), connectivity_plus, xml, alice / chucker_flutter / talker_dio_logger (dev and staging only), shared_preferences, sqflite, firebase_remote_config |
+| **2. Data, lists and offline** | `networking-api` · `http-inspector` · `api-contract-alignment` · `pagination` · `local-storage` · `remote-config` · `search` · `repeated-api-calls` | dio (+ token interceptors), connectivity_plus, xml, net_inspector / alice / chucker_flutter / talker_dio_logger (dev and staging only), shared_preferences, sqflite, firebase_remote_config |
 | **3. Screens and experience** | `ui-layout-widgets` · `localization-theming` · `accessibility-inclusion` · `animations-performance` · `images-video-webview` · `links-sharing-device-info` · `app-tour` | flutter_svg, shimmer, lottie, HTML rendering, gen-l10n, intl, cached_network_image, video_player, chewie, webview_flutter, url_launcher, share_plus, showcaseview |
 | **4. Architecture** | `architecture-mvvm` · `state-management-bloc` · `dependency-injection` · `modular-architecture` · `single-source-of-truth` | fpdart, equatable, flutter_bloc, get_it, injectable, build_runner |
-| **5. Shipping and platforms** | `firebase-core-analytics-crashlytics` · `flavors-environments` · `android-native` · `ios-native` · `shorebird-release` | firebase_analytics, firebase_crashlytics, BigQuery export, Gradle flavors, Xcode schemes, Shorebird |
+| **5. Shipping and platforms** | `firebase-core-analytics-crashlytics` · `flavors-environments` · `android-native` · `ios-native` · `shorebird-release` | firebase_analytics, firebase_crashlytics, BigQuery export, Gradle flavors, Xcode schemes, Shorebird (patches, asset patching, percentage rollouts) |
 | **6. Process and quality** | `security` · `testing` · `code-quality-review` · `git-branches-workflow` | gitleaks, Semgrep, git hooks, flutter_test, mocktail, bloc_test, http_mock_adapter, flutter_lints |
 
 Full index with one line per skill: [`.claude/skills/README.md`](.claude/skills/README.md).
@@ -220,7 +260,7 @@ Same order everywhere — `CLAUDE.md`, `GEMINI.md`, `SKILLS.md` and `.cursor/rul
 14. Use the matching skill and its **Look first** step.
 
 **How it ships**
-15. Keep changes Shorebird-patchable (Dart-only) where possible.
+15. Keep changes Shorebird-patchable (Dart and assets) where possible.
 16. Keep the repository secure: hooks on, no secrets, no editor auto-run config.
 17. Tests after the feature works; regression tests fail without the fix.
 

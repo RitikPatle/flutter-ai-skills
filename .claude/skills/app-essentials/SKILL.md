@@ -73,7 +73,7 @@ needs a new package or a native change (it also needs a store release).
 |---|---|---|---|
 | Environments | Always | development / staging / production flavors with separate backends and Firebase projects | `flavors-environments` |
 | Remote kill switches | Features that may need turning off without a release | Remote-config flags with safe built-in defaults | `remote-config` |
-| Over-the-air patches | The team ships Dart fixes between store releases | Keep changes patchable; know what needs a store release | `shorebird-release` |
+| Over-the-air patches | The team ships Dart fixes between store releases | Keep changes patchable (Dart and assets); know what needs a store release | `shorebird-release` |
 | Release hygiene | Always | Signing, versioning, obfuscation + symbols, no debug tools or secrets in release | `shorebird-release`, `security` |
 | Tests before release | Always | Unit, ViewModel and widget tests; screens at small/large sizes, both themes, every language | `testing` |
 

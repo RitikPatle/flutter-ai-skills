@@ -39,9 +39,10 @@ Quick-reference version of [CLAUDE.md](CLAUDE.md), [GEMINI.md](GEMINI.md) and th
 
 **How it ships**
 
-- [ ] **15. Patchable**: Dart-only where possible; flag anything that needs a store release.
+- [ ] **15. Patchable**: Dart and (Flutter 3.50.2+ releases) assets in a patch; flag native files, new
+      font families and old releases as store releases.
 - [ ] **16. Security**: hooks active, no `--no-verify`, no secrets or `.vscode/` in git.
-      Debug tooling (Alice, loggers) only from dev/staging entry points; absent from production.
+      Debug tooling (net_inspector, Alice, loggers) only from dev/staging entry points; absent from production.
 - [ ] **17. Tests**: after the feature/fix works; regression tests fail without the fix.
 
 **How the assistant works with the team**

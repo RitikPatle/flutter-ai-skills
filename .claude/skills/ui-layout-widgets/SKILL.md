@@ -30,7 +30,8 @@ light, dark, every language, and a small phone before calling it done.
 
 1. Material `Icons.*` (rounded variants look modern), 2. `CupertinoIcons.*`, 3. existing SVGs via
 `flutter_svg` with asset-path constants. Draw small illustrations with `CustomPainter`. A new
-asset file needs a store release if the app uses over-the-air patches.
+asset file can go out in a patch when the release was built with Flutter 3.50.2+ (otherwise it
+needs a store release) — see `shorebird-release`.
 
 ## Loading, empty and error
 

@@ -138,17 +138,19 @@ changes. These rules follow rule 10 too: `CLAUDE.md` and each `SKILL.md` are the
 ## Part 3 — How it ships
 
 ### 15. Keep changes patchable (when the app ships with Shorebird)
-A Shorebird patch can replace Dart code only. Do every change in Dart (or remote config) before
-touching assets, native code or packages. Reuse what's bundled — Material `Icons.*`, then
-`CupertinoIcons.*`, then existing SVGs/images/fonts — and draw new visuals in code
-(`CustomPainter`). Add a new asset, font, native file (`android/`, `ios/`, Gradle, manifest, plist)
-or native-code package only when there's no Dart-only way, and tell the user first that it needs a
-store release. Details: `.claude/skills/shorebird-release/`.
+A Shorebird patch carries Dart code and, on releases built with Flutter 3.50.2 or newer, changed
+Flutter assets (images, JSON, existing fonts, Material icon glyphs). Do every change in Dart (or
+remote config) first. Reuse what's bundled — Material `Icons.*`, then `CupertinoIcons.*`, then
+existing SVGs/images/fonts — and draw new visuals in code (`CustomPainter`); a new or changed
+asset is the next step, and keeps patches small. Native files (`android/`, `ios/`, Gradle,
+manifest, plist, launcher icons, native splash), a new font family or weight, a native-code
+package, or any asset change on an older release always need a store release — tell the user first.
+Details: `.claude/skills/shorebird-release/`.
 
 ### 16. Repository security
 Activate the git hooks on every clone, never bypass them with `--no-verify`, keep secrets and
 editor auto-run config (`.vscode/`) out of git, and treat any unexpected auto-run task or Gradle
-command as an attack. Debug tooling — HTTP inspectors such as Alice, network loggers — is wired
+command as an attack. Debug tooling — HTTP inspectors such as net_inspector or Alice, network loggers — is wired
 only from the development and staging entry points, so production builds don't contain it at all.
 Details: `.claude/skills/security/`, `.claude/skills/http-inspector/`.
 

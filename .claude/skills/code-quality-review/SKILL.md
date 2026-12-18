@@ -157,7 +157,7 @@ supports Android and iOS, has a compatible licence, and doesn't add native code 
 - [ ] New Equatable fields added to `props` and `copyWith`?
 - [ ] No inline `Dio()`, no direct `launchUrl`, no hardcoded colours or text?
 - [ ] Tests added after it works — and do they fail without the fix?
-- [ ] Shorebird-patchable, or is a store release clearly flagged?
+- [ ] Shorebird-patchable (code, and assets within the limits), or is a store release clearly flagged?
 - [ ] README / docs / the matching skill updated if structure or behaviour changed?
 
 ### Issues most often caught
@@ -170,7 +170,7 @@ supports Android and iOS, has a compatible licence, and doesn't add native code 
 | New state field not in `props` | Add to `props` and `copyWith`; UI otherwise won't rebuild |
 | A guessed pixel gap above a floating bar | the bar's own height helper + a small gap |
 | Animation without reduced-motion handling | Check `MediaQuery.disableAnimationsOf` |
-| A new image/icon file for a simple visual | Material/Cupertino icon or `CustomPainter` (patchable) |
+| A new image/icon file for a simple visual | Material/Cupertino icon or `CustomPainter` (smallest patch) |
 
 
 ---

@@ -34,8 +34,8 @@ themes) and the font constants. Use what's there.
 ## Fonts
 
 Use the bundled families through font constants; pick a family that covers every script you
-support. Style changes are code; a new font file is a new asset (store release when using
-over-the-air patches).
+support. Style changes are code; a new font file is a new asset: an update to a font already in the release
+can be patched, but a new family or weight needs a store release (`shorebird-release`).
 
 ---
 

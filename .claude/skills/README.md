@@ -25,9 +25,9 @@ pre-release audit.
 
 | Skill | Covers |
 |---|---|
-| `networking-api` | dio, app vs external client, alice, connectivity_plus, xml, http_mock_adapter, user-facing vs technical error detail |
+| `networking-api` | dio, app vs external client, net_inspector / alice, connectivity_plus, xml, http_mock_adapter, user-facing vs technical error detail |
 | `api-contract-alignment` | Matching DTOs to real API data, mock = real shape, backend change requests |
-| `http-inspector` | Alice and other HTTP inspectors/loggers in development and staging only; never in production builds |
+| `http-inspector` | net_inspector (recommended), Alice and other HTTP inspectors/loggers in development and staging only; never in production builds |
 | `pagination` | page/per_page, has-more rule, PagedList, load-more state, footer and retry, include= blocks |
 | `local-storage` | shared_preferences, sqflite, path, caching |
 | `remote-config` | firebase_remote_config keys, defaults, realtime updates |
@@ -64,7 +64,7 @@ pre-release audit.
 | `flavors-environments` | development / staging / production, entry points, dart-defines |
 | `android-native` | MainActivity, splash theme, platform channels, Gradle, signing |
 | `ios-native` | AppDelegate, alternate icons, quick actions, schemes, Firebase per flavor, push |
-| `shorebird-release` | Patchable changes, Shorebird releases and patches, percentage rollouts, release builds |
+| `shorebird-release` | Patchable changes (Dart and assets), Shorebird releases and patches, percentage rollouts, release builds |
 
 ## 6. Process and quality
 

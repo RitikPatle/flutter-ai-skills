@@ -21,7 +21,8 @@ entry points and the flavor config class.
 - Always run the pair: `flutter run --flavor <f> -t lib/main_<f>.dart`.
 - Keep `lib/main.dart` as a fail-safe that runs **production** when `-t` is forgotten.
 - Separate entry points let dev-only tools (an HTTP inspector) be imported only in dev/staging, so
-  production never contains them.
+  production never contains them. (`net_inspector` Setup B puts the development/staging entry
+  points in `dev/` instead — run them with `-t dev/main_<f>.dart`; see `http-inspector`.)
 - Each flavor: its own app name and id (so all three install side by side), Firebase project,
   Xcode scheme, and — if used — its own over-the-air patch app.
 
